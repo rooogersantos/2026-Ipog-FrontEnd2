@@ -5,12 +5,14 @@ import { Consulta } from "./components/Consulta";
 import "./global.css";
 import { Header } from "./components/Header";
 import styles from "./App.module.css";
+import { Sidebar } from "./components/Sidebar";
 
 export default function App() {
   return (
     <div>
       <Header />
       <div className={styles.wrapper}>
+        <Sidebar/>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="cadastro" element={<Cadastro />} />

@@ -1,20 +1,23 @@
-export function Contato() {
+import styles from './Contato.module.css';
+
+export function Contato(props) {
     return (
-        <div>
-            <div>
-                <p>Nome: Ipog</p>
-                <p>Endereço: Rua 17, 896</p>
-                <p>Telefone: 99856587</p>
-                <br />
-                <p>Nome: Diogo Almeida</p>
-                <p>Endereço: Rua das Flores, 12</p>
-                <p>Telefone: 89545508</p>
-                <br />
-                <p>Nome: Pablo Picasso</p>
-                <p>Endereço: Avenida das Nações</p>
-                <p>Telefone: 96578541</p>
-                <br />
+        <div className={styles.content}>
+            <div className={styles.field}>
+                <p>
+                    <strong>Nome: </strong>{props.nome}
+                </p>
+            </div>
+            <div className={styles.field}>
+                <p>
+                    <strong>Endereço: </strong>{props.endereco}
+                </p>
+            </div>
+            <div className={styles.field}>
+                <p>
+                    <strong>Telefone: </strong>{props.telefone}
+                </p>
             </div>
         </div>
-    );
+    )
 }

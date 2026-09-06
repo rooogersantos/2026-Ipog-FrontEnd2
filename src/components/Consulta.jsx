@@ -1,32 +1,31 @@
-import {Contato} from "./Contato";
-
-const contatos = [
-    {
-        nome: "Joelma Ferreira",
-        endereco: "Rua 17, nº 896",
-        telefone: "99857787",
-    },
-    {
-        nome: "Diego Fernandes",
-        endereco: "Rua das Flores, nº 12",
-        telefone: "89545588",
-    },
-    {
-        nome: "Pablo Picasso",
-        endereco: "Avenida das Nações, nº 24",
-        telefone: "96578541",
-    },
-    {
-        nome: "Roger Patrick dos Santos",
-        endereco: "Rua Guilherme Andrea Rebelatto, nº 124",
-        telefone: "91429015",
-    },
-]
+import { Contato } from "./Contato";
+import { useEffect, useState } from "react";
 
 export function Consulta() {
+    const [contatos, setContatos] = useState([]);
+
+    useEffect(() => {
+        async function fectContatos() {
+            try {
+                const response = await fetch("http://localhost:3001/contatos");
+
+                if (!response.ok) {
+                    throw new Error("Erro ao buscar os contatos");
+                }
+
+                const data = await response.json();
+                setContatos(data);
+            } catch (error) {
+                console.error("Erro ao buscar os contatos", error);
+            }
+        }
+
+        fectContatos();
+    }, []);
+
     return (
         <div>
-            <h2>Lista de Contatos</h2>
+            <h2>Lista de contatos</h2>
 
             {contatos.map((contato, index) => {
                 return (
@@ -36,8 +35,8 @@ export function Consulta() {
                         endereco={contato.endereco}
                         telefone={contato.telefone}
                     />
-                 )
-            })}   
+                );
+            })}
         </div>
-    )
+    );
 }

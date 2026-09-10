@@ -4,7 +4,6 @@ export function Home() {
     return (
         <div>
             <h2>Sistema de Contatos</h2>
-            <div className={styles.context}></div>
             <div className={styles.context}>
                 <Link to="cadastro">Cadastro</Link>
             </div>

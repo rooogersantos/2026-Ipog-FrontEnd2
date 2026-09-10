@@ -20,7 +20,7 @@ export function Consulta() {
             }
         }
 
-        fectContatos();
+        fetchContatos();
     }, []);
 
     return (
